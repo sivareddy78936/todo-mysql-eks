@@ -1,6 +1,6 @@
 // Import required modules
 var express = require('express');
-var mysql = require('mysql');
+var mysql = require('mysql2');
 var app = express();
 var bodyParser = require('body-parser');
 const cors = require('cors');
@@ -13,12 +13,11 @@ var jsonParser = bodyParser.json();
 
 // Create a connection specifying database connection details
 const conn = mysql.createConnection({
-    host: "localhost",
-    user: "your-sql-user",
-    password: "your-sql-password",
-    database: "todo"
+    host: process.env.DB_HOST || "localhost",
+    user: process.env.DB_USER || "your-sql-user",
+    password: process.env.DB_PASSWORD || "your-sql-password",
+    database: process.env.DB_NAME || "todo"
 });
-
 // Establish a connection to the MySQL server using the connection object
 conn.connect(function (err) {
     if (err) {
